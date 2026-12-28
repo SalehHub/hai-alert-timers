@@ -1,0 +1,33 @@
+.venv/
+.env
+/data/
+/results/
+__pycache__/
+*.py[cod]
+*.log
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# Local tests and reference outputs
+tests/
+test.py
+tests.py
+conftest.py
+fixtures/
+test_helpers/
+checks/
+verification/
+expected/
+test_*.py
+*_test.py
+verify_*.py
+.pytest_cache/
+.coverage
+
+# Manuscript sources and archives
+*.tex
+*.bib
+*.zip
+*.gz
+*.npz

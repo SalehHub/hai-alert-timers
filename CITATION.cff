@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it. MIT covers original code only. Cite HAI and BATADAL under their respective data terms."
+type: software
+title: "How Shared Alert Suppression Timers Affect Attack Notifications in Industrial Control Systems"
+authors:
+  - family-names: Alzahrani
+    given-names: Saleh
+    affiliation: King Khalid University
+license: MIT
+keywords:
+  - alert suppression
+  - industrial control systems
+  - anomaly detection
+  - HAI
+  - BATADAL
+abstract: >-
+  Python code for replaying detector flags with shared and per-source
+  notification timers. The accompanying study measures attack coverage
+  and message counts on HAI and BATADAL recordings.
