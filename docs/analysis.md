@@ -27,6 +27,7 @@ Each run creates a new folder under `results/`. The first two offline runs use
 | Which quiet periods gave a gain for each attack? | `intervals.csv` |
 | What happens under the same message limit? | `diagnostics/limits.csv` |
 | What if both periods are chosen on the preceding file? | `diagnostics/paired_rates.csv` |
+| How often was the shared timer active outside attacks in the three later HAI releases? | `diagnostics/timer_occupancy.csv` |
 | Where are the main tables and plots? | `tables/` and `figures/` |
 
 Join rows on `file` and `event` together. In the [event list](../inputs/events.csv)

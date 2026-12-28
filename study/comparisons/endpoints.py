@@ -156,7 +156,20 @@ def detector_rows(f, ev, key, rel, method, q):
             ]
 
 
+def timer_activity(flags, events, warm):
+    """Count eligible seconds outside attacks with a flag in the preceding 300 seconds."""
+    ticks = np.arange(len(flags))
+    eligible = ticks >= warm
+    for event in events:
+        eligible[event.begin:event.stop] = False
+    # Shift by one tick so a new flag cannot suppress itself.
+    last = np.maximum.accumulate(np.where(flags, ticks, -301))
+    active = ticks[1:] - last[:-1] <= 300
+    return eligible.sum(), (active & eligible[1:]).sum()
+
+
 def run():
+    activity = []
     variants = []
     annotations = truth()
     summary, detail, queued, elapsed, bat = [], [], [], [], []
@@ -176,6 +189,8 @@ def run():
             continue
         ev = list(annotations[annotations.file == key].itertuples(index=False))
         variants.extend(detector_rows(f, ev, key, rel, method, q))
+        if rel != "20.07":
+            activity.append((method, q, *timer_activity(f, ev, warm)))
         if q != 9990:
             continue
         lab = np.zeros(len(f), bool)
@@ -310,6 +325,13 @@ def run():
     ]
     variants = pd.DataFrame(variants, columns=cols)
     save(variants, "detector_files", DEST)
+    # Pool seconds across later releases before calculating the percentage.
+    counts = pd.DataFrame(activity, columns=["model", "q", "eligible", "active"])
+    totals = counts.groupby(["model", "q"]).sum()
+    totals["percent"] = (100 * totals.active / totals.eligible).round(2)
+    later = variants.query("release != '20.07' and policy == 'quiet' and early == 0")
+    coverage = later.groupby(["model", "q"])[["shared", "separate", "gain"]].sum()
+    save(totals.join(coverage).reset_index(), "timer_occupancy", DEST)
     resampling()
 
 
